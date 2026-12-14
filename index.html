@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empresas Wayne · Hardware, Mantenimiento y Computadoras</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#12163a;--bg2:#1c2152;--card:#232a66;--ink:#f4f5ff;--mute:#aab0e0;--violet:#6c4dff;--coral:#ff5d73;--sun:#ffc933;--mint:#2ee6a6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);line-height:1.5}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+a{color:inherit}
+button,input,select{font:inherit}
+.hidden{display:none!important}
+
+/* ---------- Pantallas de acceso ---------- */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 10%,#3a2bb8 0,transparent 45%),radial-gradient(circle at 90% 90%,#b0245a 0,transparent 45%),var(--bg)}
+.panel{width:100%;max-width:440px;background:var(--bg2);border:2px solid var(--violet);border-radius:22px;padding:28px}
+.panel h1{font-size:1.9rem;font-weight:800}
+.panel p{color:var(--mute);margin:0 0 18px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #3a4291;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--violet),var(--coral))}
+.btn.alt{background:var(--card);border:2px solid var(--violet)}
+.btn.bio{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--violet);font-weight:600}
+.btn.bio b{display:block;font-weight:800}
+.btn.bio small{color:var(--mute);font-weight:400}
+.btn.bio .ico{font-size:1.7rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{min-height:1.4em;margin-top:12px;font-size:.9rem}
+.msg.err{color:var(--coral)}.msg.ok{color:var(--mint)}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.8rem;margin:18px 0 4px}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:#3a4291}
+.code-row{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.code-row input{width:100%;text-align:center;font-size:1.4rem;font-weight:800;padding:12px 0;letter-spacing:0}
+.who{font-size:.9rem;color:var(--sun);margin-bottom:6px}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:14px;padding:0}
+
+/* ---------- Sitio ---------- */
+header.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(18,22,58,.95);border-bottom:2px solid var(--violet);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.logo{font-weight:800;font-size:1.1rem}
+nav{display:flex;gap:14px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);font-size:.9rem}
+nav a:hover{color:var(--sun)}
+.out{padding:8px 12px;border-radius:10px;border:2px solid var(--coral);background:none;color:var(--ink);cursor:pointer;font-size:.8rem;white-space:nowrap}
+.hero{padding:56px 20px 48px;max-width:980px;margin:auto}
+.hero h2{font-size:clamp(2rem,7vw,3.6rem);font-weight:800;max-width:14ch}
+.hero p{color:var(--mute);max-width:46ch}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero .btn{width:auto;padding:13px 22px;margin:0;text-decoration:none}
+section.s{max-width:980px;margin:auto;padding:36px 20px}
+section.s h2{font-size:1.6rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border-radius:18px;padding:18px;border-left:6px solid var(--c,var(--violet))}
+.item:nth-child(4n+1){--c:var(--violet)}.item:nth-child(4n+2){--c:var(--coral)}.item:nth-child(4n+3){--c:var(--sun)}.item:nth-child(4n){--c:var(--mint)}
+.item .e{font-size:1.8rem}
+.item h3{font-size:1.05rem;margin:.3em 0}
+.item p{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.price{font-weight:800;color:var(--sun)}
+.note{color:var(--mute);font-size:.8rem;margin-top:14px}
+.contact{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+@media(min-width:700px){.contact{grid-template-columns:1.2fr 1fr}}
+.qrbox{background:#fff;padding:14px;border-radius:16px;width:fit-content}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:28px 20px}
+
+/* ---------- Catálogo y carrito ---------- */
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.pill{padding:9px 16px;border-radius:999px;border:2px solid #3a4291;background:none;color:var(--mute);font-weight:600;font-size:.85rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:linear-gradient(90deg,var(--violet),var(--coral));border-color:transparent;color:#fff}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.jump a{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px dashed #3a4291;color:var(--mute);text-decoration:none}
+.jump a:hover{color:var(--sun);border-color:var(--sun)}
+.grp{margin-top:38px;scroll-margin-top:80px}
+.grp.hide,.prod.hide{display:none!important}
+.grp h3.gt{font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.grp h3.gt span{font-size:.72rem;font-weight:600;color:var(--mute);background:var(--bg2);padding:3px 10px;border-radius:999px}
+.grp .gline{height:2px;background:linear-gradient(90deg,var(--violet),transparent);margin:8px 0 16px;border-radius:2px}
+.item.prod{display:flex;flex-direction:column}
+.item.prod p{flex:1}
+.item .src{font-size:.72rem;color:var(--mute);margin:2px 0 0}
+.item .src a{color:inherit;text-decoration:underline}
+.item .price small{font-weight:600;font-size:.7rem;color:var(--mute);margin-left:4px}
+.item .price.none{font-weight:600;font-size:.85rem;color:var(--mute)}
+.btn.add{width:100%;margin-top:12px;padding:11px;font-size:.85rem}
+.cartbtn{position:relative;width:42px;height:38px;border-radius:10px;border:2px solid var(--violet);background:none;color:var(--ink);cursor:pointer;font-size:1.1rem;flex:none}
+.cartbtn .badge{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center}
+.cartbtn.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.18)}}
+#cartBg{position:fixed;inset:0;background:rgba(5,6,20,.65);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+#cartBg.open{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:2px solid var(--violet);transform:translateX(100%);transition:transform .3s;z-index:100;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#cart.open{transform:none}
+#cart .ch{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:2px solid #3a4291}
+#cart .ch h2{margin:0;font-size:1.2rem}
+#cart .cx{width:38px;height:38px;border-radius:10px;border:2px solid #3a4291;background:none;color:var(--ink);cursor:pointer}
+#cart .cbody{flex:1;overflow:auto;padding:14px 20px}
+#cart .empty{color:var(--mute);text-align:center;padding:50px 10px}
+.cl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid #3a4291}
+.cl b{font-size:.92rem}.cl .u{color:var(--mute);font-size:.78rem}.cl .lt{font-weight:800;text-align:right;color:var(--sun)}
+.qty{display:inline-flex;align-items:center;border:2px solid #3a4291;border-radius:999px;overflow:hidden}
+.qty button{width:32px;height:30px;border:0;background:none;color:var(--ink);font-size:1.05rem;cursor:pointer}
+.qty span{min-width:26px;text-align:center;font-weight:700;font-size:.9rem}
+.cl .rm{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:.78rem;cursor:pointer;justify-self:end}
+#cart .cfoot{border-top:2px solid #3a4291;padding:16px 20px;display:grid;gap:4px}
+#cart .tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem}
+#cart .hint{font-size:.78rem;color:var(--mute)}
+#cart .cfoot .btn{margin-top:8px}
+#cart .cfoot input{margin-top:8px}
+#cart .sum{width:100%;min-height:170px;padding:12px;border-radius:12px;border:2px solid #3a4291;background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem}
+#cart .done h3{font-size:1.2rem;margin:0 0 6px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--sun);color:#1a1a1a;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:120;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.yt{max-width:980px;margin:0 auto 22px;padding:26px 20px 0;border-top:2px solid #3a4291;text-align:left}
+.yt h4{margin:0 0 6px;font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:10px}
+.yt p{margin:0 0 14px;font-size:.85rem}
+.yt .links{display:flex;flex-wrap:wrap;gap:10px}
+.yt .links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:2px solid #3a4291;color:var(--ink);text-decoration:none;font-weight:600;font-size:.82rem}
+.yt .links a:hover{border-color:var(--coral);background:var(--card)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- PASO 1: datos iniciales -->
+<main id="gate-info" class="gate hidden">
+  <div class="panel">
+    <h1>Empresas Wayne</h1>
+    <p>Cuéntanos un poco sobre ti para atenderte mejor.</p>
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" autocomplete="name">
+    <label for="edad">Edad</label>
+    <input id="edad" type="number" min="1" max="120" inputmode="numeric">
+    <label for="oficio">¿A qué te dedicas?</label>
+    <input id="oficio">
+    <label for="busca">¿Qué estás buscando?</label>
+    <select id="busca">
+      <option value="">Selecciona una opción</option>
+      <option>Una computadora</option><option>Teclados</option><option>Memorias</option>
+      <option>Audífonos</option><option>Mouse</option><option>Otras piezas de hardware</option><option>Mantenimiento</option>
+    </select>
+    <label for="correo">Correo electrónico</label>
+    <input id="correo" type="email" autocomplete="email">
+    <button class="btn" id="btn-continuar">Continuar</button>
+    <div class="msg err" id="msg-info" role="alert"></div>
+  </div>
+</main>
+
+<!-- PASO 2: iniciar sesión -->
+<main id="gate-login" class="gate hidden">
+  <div class="panel">
+    <div class="who" id="who"></div>
+    <h1>Inicia sesión</h1>
+    <p id="login-sub">Elige cómo quieres entrar.</p>
+
+    <button class="btn bio" id="btn-huella"><span class="ico">👆</span><span><b>Huella digital</b><small id="huella-sub">Usa el sensor de tu dispositivo</small></span></button>
+    <button class="btn bio" id="btn-face"><span class="ico">🙂</span><span><b>Face ID</b><small id="face-sub">Usa el reconocimiento facial de tu dispositivo</small></span></button>
+
+    <div class="sep">o con tu código</div>
+    <label for="c0" id="code-label">Código de 6 dígitos</label>
+    <div class="code-row" id="code-row">
+      <input id="c0" inputmode="numeric" maxlength="1" aria-label="Dígito 1" autocomplete="one-time-code">
+      <input id="c1" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+      <input id="c2" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+      <input id="c3" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+      <input id="c4" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+      <input id="c5" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+    </div>
+    <button class="btn" id="btn-codigo">Entrar con código</button>
+    <div class="msg" id="msg-login" role="status"></div>
+    <button class="link" id="btn-cambiar">No soy yo / cambiar datos</button>
+  </div>
+</main>
+
+<!-- SITIO -->
+<div id="site" class="hidden">
+  <header class="nav">
+    <span class="logo">⚡ Empresas Wayne</span>
+    <nav>
+      <a href="#catalogo">Catálogo</a><a href="#contacto">Atención</a><a href="#qr">QR</a>
+    </nav>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="Abrir carrito">🛒<span class="badge" id="cartCount" hidden>0</span></button>
+    <button class="out" id="btn-salir">Cerrar sesión</button>
+  </header>
+
+  <section class="hero">
+    <p id="hola">Hola 👋</p>
+    <h2>Tecnología que potencia tu mundo</h2>
+    <p>Venta de computadoras, piezas de hardware, accesorios y servicio de mantenimiento. Todo en un solo lugar.</p>
+    <div class="row">
+      <a class="btn" href="#catalogo">Ver productos</a>
+      <a class="btn alt" href="#contacto">Contáctanos</a>
+    </div>
+  </section>
+
+  <section class="s" id="catalogo">
+    <h2>🛒 Catálogo</h2>
+    <p style="color:var(--mute);margin:0">Filtra por categoría y añade al carrito lo que necesites.</p>
+    <div class="pills" role="group" aria-label="Filtrar catálogo">
+      <button class="pill" data-f="todo" aria-pressed="true">Todo</button>
+      <button class="pill" data-f="venta" aria-pressed="false">Venta</button>
+      <button class="pill" data-f="reparacion" aria-pressed="false">Reparación</button>
+      <button class="pill" data-f="mantenimiento" aria-pressed="false">Mantenimiento</button>
+    </div>
+    <nav class="jump" id="jump" aria-label="Ir a un apartado"></nav>
+    <div id="catalog"></div>
+    <p class="note">Precios de referencia en pesos mexicanos (MXN) tomados de tiendas en línea de México en diciembre de 2026. Pueden cambiar sin previo aviso; confirmaremos precio y disponibilidad al procesar tu pedido. Los servicios de mantenimiento llevan precio "desde".</p>
+  </section>
+
+  <section class="s" id="contacto">
+    <div class="contact">
+      <div>
+        <h2>📞 Atención al cliente</h2>
+        <h3>Estamos para ayudarte</h3>
+        <p>📱 Teléfono: <a href="tel:+525627240688">5627240688</a></p>
+        <p>✉️ Correo: <a href="mailto:empresa0wayne07@gmail.com">empresa0wayne07@gmail.com</a></p>
+        <p>🌐 Sucursal: venta en línea</p>
+        <a class="btn" style="display:inline-block;width:auto;padding:13px 22px;text-decoration:none" href="mailto:empresa0wayne07@gmail.com">Escribirnos</a>
+      </div>
+      <div id="qr">
+        <h3>Escanea y abre esta página</h3>
+        <p style="color:var(--mute)">Apunta la cámara de tu celular al código QR.</p>
+        <div class="qrbox" id="qrcode"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="yt">
+      <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg> Aprende en YouTube</h4>
+      <p>Videos y tutoriales para cuidar tu equipo. Y si algo no sale como esperabas, aquí estamos.</p>
+      <div class="links"><a href="https://www.youtube.com/results?search_query=mantenimiento+preventivo+laptop+limpieza" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Mantenimiento preventivo de laptop</a><a href="https://www.youtube.com/results?search_query=como+cambiar+pasta+termica+laptop" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Cambiar pasta térmica</a><a href="https://www.youtube.com/results?search_query=laptop+no+enciende+solucion" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Laptop que no enciende</a><a href="https://www.youtube.com/results?search_query=como+instalar+windows+11+paso+a+paso" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Instalar Windows 11</a><a href="https://www.youtube.com/results?search_query=como+cambiar+pantalla+de+laptop" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Cambiar pantalla de laptop</a><a href="https://www.youtube.com/results?search_query=cambiar+disco+duro+por+ssd+laptop" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0033" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Cambiar HDD por SSD</a></div>
+    </div>
+    © 2026 Empresas Wayne · Todos los derechos reservados
+  </footer>
+
+  <div id="cartBg"></div>
+  <aside id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT" aria-hidden="true">
+    <div class="ch"><h2 id="cartT">🛒 Tu carrito</h2><button type="button" class="cx" id="cartX" aria-label="Cerrar carrito">✕</button></div>
+    <div class="cbody" id="cartBody"></div>
+    <div class="cfoot" id="cartFoot"></div>
+  </aside>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var K = {perfil:'wayne_perfil', cred:'wayne_cred', code:'wayne_code', lock:'wayne_lock'};
+  var enc = new TextEncoder();
+
+  // ---- almacenamiento seguro (try/catch) ----
+  function get(k,s){try{return (s?sessionStorage:localStorage).getItem(k)}catch(e){return null}}
+  function set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,v)}catch(e){}}
+  function del(k,s){try{(s?sessionStorage:localStorage).removeItem(k)}catch(e){}}
+  function getJSON(k){try{return JSON.parse(get(k))}catch(e){return null}}
+
+  // ---- utilidades ----
+  function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))}
+  function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  async function hash(txt,salt){
+    var d = await crypto.subtle.digest('SHA-256', enc.encode(salt+':'+txt));
+    return b64(d);
+  }
+  function msg(t,type){var m=$('msg-login');m.textContent=t;m.className='msg '+(type||'')}
+
+  // ---- pantallas ----
+  function show(which){
+    ['gate-info','gate-login','site'].forEach(function(id){$(id).classList.toggle('hidden',id!==which)});
+    window.scrollTo(0,0);
+  }
+  function enterSite(){
+    set('wayne_sesion','1',true);
+    var p = getJSON(K.perfil);
+    if(p && p.nombre) $('hola').textContent = 'Hola, '+p.nombre.split(' ')[0]+' 👋';
+    show('site');
+    if(!$('qrcode').hasChildNodes() && window.QRCode){
+      new QRCode($('qrcode'),{text:location.href.split('#')[0],width:170,height:170});
+    }
+  }
+
+  // ---- PASO 1 ----
+  $('btn-continuar').onclick = function(){
+    var p = {nombre:$('nombre').value.trim(), edad:$('edad').value.trim(), oficio:$('oficio').value.trim(), busca:$('busca').value, correo:$('correo').value.trim()};
+    var m = $('msg-info');
+    if(!p.nombre||!p.edad||!p.oficio||!p.busca||!p.correo){m.textContent='Completa todos los campos.';return}
+    if(!/^\S+@\S+\.\S+$/.test(p.correo)){m.textContent='Escribe un correo válido.';return}
+    // Si cambia de correo, se reinicia el acceso
+    var prev = getJSON(K.perfil);
+    if(prev && prev.correo !== p.correo){del(K.cred);del(K.code)}
+    set(K.perfil, JSON.stringify(p));
+    m.textContent='';
+    openLogin();
+  };
+
+  // ---- PASO 2 ----
+  var codeInputs = [0,1,2,3,4,5].map(function(i){return $('c'+i)});
+  codeInputs.forEach(function(inp,i){
+    inp.addEventListener('input',function(){
+      inp.value = inp.value.replace(/\D/g,'').slice(-1);
+      if(inp.value && codeInputs[i+1]) codeInputs[i+1].focus();
+    });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Backspace' && !inp.value && codeInputs[i-1]) codeInputs[i-1].focus();
+      if(e.key==='Enter') $('btn-codigo').click();
+    });
+    inp.addEventListener('paste',function(e){
+      var t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+      if(!t) return; e.preventDefault();
+      t.split('').forEach(function(ch,j){codeInputs[j].value=ch});
+      (codeInputs[Math.min(t.length,5)]).focus();
+    });
+  });
+  function readCode(){return codeInputs.map(function(i){return i.value}).join('')}
+  function clearCode(){codeInputs.forEach(function(i){i.value=''});codeInputs[0].focus()}
+
+  function openLogin(){
+    var p = getJSON(K.perfil)||{};
+    $('who').textContent = p.nombre ? p.nombre+' · '+p.correo : '';
+    var hasCode = !!get(K.code), hasBio = !!get(K.cred);
+    $('code-label').textContent = hasCode ? 'Tu código de 6 dígitos' : 'Crea un código de 6 dígitos';
+    $('btn-codigo').textContent = hasCode ? 'Entrar con código' : 'Guardar código y entrar';
+    $('login-sub').textContent = (hasCode||hasBio) ? 'Elige cómo quieres entrar.' : 'Es tu primera vez: crea tu código o activa tu huella / rostro.';
+    $('huella-sub').textContent = hasBio ? 'Usa el sensor de tu dispositivo' : 'Activar y entrar con huella';
+    $('face-sub').textContent = hasBio ? 'Usa el reconocimiento facial de tu dispositivo' : 'Activar y entrar con rostro';
+    msg('');
+    show('gate-login');
+    clearCode();
+  }
+
+  // ---- código ----
+  function lockedLeft(){var t=parseInt(get(K.lock)||'0',10);return Math.max(0,Math.ceil((t-Date.now())/1000))}
+  var fails = 0;
+  $('btn-codigo').onclick = async function(){
+    var left = lockedLeft();
+    if(left>0){msg('Demasiados intentos. Espera '+left+' s.','err');return}
+    var c = readCode();
+    if(c.length!==6){msg('Escribe los 6 dígitos.','err');return}
+    var salt = (getJSON(K.perfil)||{}).correo||'wayne';
+    var h = await hash(c,salt);
+    var saved = get(K.code);
+    if(!saved){ set(K.code,h); msg('Código guardado.','ok'); enterSite(); return }
+    if(saved===h){ fails=0; enterSite(); return }
+    fails++;
+    if(fails>=3){set(K.lock,String(Date.now()+30000));fails=0;msg('Código incorrecto. Bloqueado 30 s.','err')}
+    else msg('Código incorrecto. Intentos restantes: '+(3-fails),'err');
+    clearCode();
+  };
+
+  // ---- huella / Face ID (WebAuthn: el dispositivo usa su biometría) ----
+  async function biometric(){
+    if(!window.PublicKeyCredential || !navigator.credentials){
+      msg('Tu navegador no admite acceso biométrico. Usa el código.','err');return;
+    }
+    try{
+      var ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if(!ok){msg('Este dispositivo no tiene huella ni Face ID configurados. Usa el código.','err');return}
+    }catch(e){}
+    var p = getJSON(K.perfil)||{};
+    var saved = get(K.cred);
+    var challenge = crypto.getRandomValues(new Uint8Array(32));
+    try{
+      if(!saved){
+        var cred = await navigator.credentials.create({publicKey:{
+          challenge:challenge,
+          rp:{name:'Empresas Wayne'},
+          user:{id:enc.encode(p.correo||'cliente'),name:p.correo||'cliente',displayName:p.nombre||'Cliente'},
+          pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+          authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+          timeout:60000
+        }});
+        set(K.cred,b64(cred.rawId));
+      } else {
+        await navigator.credentials.get({publicKey:{
+          challenge:challenge,
+          allowCredentials:[{type:'public-key',id:unb64(saved),transports:['internal']}],
+          userVerification:'required',
+          timeout:60000
+        }});
+      }
+      enterSite();
+    }catch(e){
+      if(e && e.name==='NotAllowedError') msg('Se canceló o no se reconoció. Inténtalo de nuevo o usa el código.','err');
+      else if(e && e.name==='InvalidStateError') msg('Ya hay un acceso registrado en este dispositivo.','err');
+      else msg('No se pudo usar la biometría aquí. Usa el código.','err');
+    }
+  }
+  $('btn-huella').onclick = biometric;
+  $('btn-face').onclick = biometric;
+
+  // ---- salir / cambiar ----
+  $('btn-salir').onclick = function(){del('wayne_sesion',true);openLogin()};
+  $('btn-cambiar').onclick = function(){
+    del(K.perfil);del(K.cred);del(K.code);del('wayne_sesion',true);
+    show('gate-info');
+  };
+
+  // ---- inicio ----
+  if(get('wayne_sesion',true)) enterSite();
+  else if(getJSON(K.perfil)) openLogin();
+  else show('gate-info');
+})();
+</script>
+<script>
+(function(){
+var items=[{"g":"Reparación","c":"reparacion","t":"Cambio de pantalla y batería","d":"Refacciones de calidad con instalación incluida.","e":"🔧"},{"g":"Reparación","c":"reparacion","t":"Fallas de sistema y virus","d":"Formateo, recuperación de datos y limpieza de malware.","e":"🔧"},{"g":"Reparación","c":"reparacion","t":"No enciende / sobrecalienta","d":"Diagnóstico de tarjeta, fuente y ventilación.","e":"🔧"},{"g":"Laptops","c":"venta","t":"Lenovo IdeaPad Slim 3 15IRH10","d":"15.3\" WUXGA, Intel Core i5-13420H, 16 GB RAM, 512 GB SSD, Windows 11 Home.","e":"💻","n":17929.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/Laptops/Laptop-Lenovo-IdeaPad-Slim-3-15IRH10-15-3-1920x1200-WUXGA-Intel-Core-5-i5-13420H-16GB-512GB-SSD-Windows-11-Home-Espanol.html"},{"g":"Laptops","c":"venta","t":"Lenovo V15 (Ryzen 3 7320U)","d":"15.6\", AMD Ryzen 3 7320U, 16 GB RAM, 512 GB SSD. Ideal para oficina y escuela.","e":"💻","n":11659.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/notebook-lenovo"},{"g":"Laptops","c":"venta","t":"Lenovo IdeaPad Slim 5 14Q8X9","d":"Snapdragon X Plus, 16 GB RAM, 512 GB SSD. Ligera y de gran batería.","e":"💻","n":13999.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/laptop-lenovo-core-i3"},{"g":"Laptops","c":"venta","t":"Lenovo Gaming LOQ 15IAX9E","d":"15.6\", Intel Core i5, 16 GB RAM, 512 GB SSD. Para juegos y diseño.","e":"💻","n":14999.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/lenovo-gaming"},{"g":"Laptops","c":"venta","t":"Lenovo LOQ 15 (RTX 5060)","d":"Core i5, 16 GB RAM, 512 GB SSD y gráficos NVIDIA RTX 5060.","e":"💻","n":33999.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/lenovo-gaming"},{"g":"Monitores","c":"venta","t":"Monitor Cuory 24\" 100 Hz","d":"Full HD, 100 Hz. Pantalla económica para casa u oficina.","e":"📺","n":1599.0,"s":"Mercado Libre","u":"https://www.xataka.com.mx/seleccion/mercado-libre-remata-este-monitor-24-pulgadas-100-hz-65-descuento"},{"g":"Monitores","c":"venta","t":"Monitor gamer curvo 1SOW 24\"","d":"Curvo, 100 Hz y 1 ms de respuesta.","e":"📺","n":1740.0,"s":"Mercado Libre","u":"https://www.xataka.com.mx/seleccion/mercado-libre-cada-vez-vende-baratos-monitores-gamer-este-24-pulgadas-100-hz-respuesta-1ms-apenas-cuesta-1-740-pesos/amp"},{"g":"Monitores","c":"venta","t":"Monitor curvo gamer VEDD 24\"","d":"Curvo, 100 Hz y bocinas integradas.","e":"📺","n":1877.0,"s":"Mercado Libre","u":"https://www.xataka.com.mx/seleccion/este-monitor-curvo-gamer-completa-ganga-24-pulgadas-frecuencia-100-hz-bocinas-integradas-1-750-pesos"},{"g":"Teclados y mouse","c":"venta","t":"Logitech MK270 teclado y mouse","d":"Combo inalámbrico de teclado de tamaño completo y mouse compacto.","e":"⌨️","n":674.0,"s":"Logitech México","u":"https://www.logitech.com/es-mx/shop/p/mk270-wireless-keyboard-mouse"},{"g":"Teclados y mouse","c":"venta","t":"Logitech MK235 teclado y mouse","d":"Combo inalámbrico, teclado en español.","e":"⌨️","n":460.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/_Container_logitech-combos"},{"g":"Teclados y mouse","c":"venta","t":"Logitech MK120 teclado y mouse","d":"Combo USB alámbrico, básico y resistente.","e":"⌨️","n":312.5,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/_Container_logitech-combos"},{"g":"Memoria y almacenamiento","c":"venta","t":"SSD Kingston NV3 500 GB","d":"M.2 NVMe PCIe 4.0, hasta 5,000 MB/s. Revive tu laptop o PC.","e":"💾","n":2171.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/nvme-500"},{"g":"Memoria y almacenamiento","c":"venta","t":"SSD Kingston NV3 1 TB","d":"M.2 2280 NVMe PCIe 4.0, hasta 6,000 MB/s.","e":"💾","n":3079.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/nvme-1t"},{"g":"Impresoras","c":"venta","t":"Epson EcoTank L1250","d":"Impresora a color con WiFi y tanque de tinta.","e":"🖨️","n":3059.0,"s":"Mercado Libre","u":"https://www.mercadolibre.com.mx/tienda/epson"},{"g":"Impresoras","c":"venta","t":"Epson EcoTank L3250","d":"Multifuncional: imprime, copia y escanea. WiFi y tanque de tinta.","e":"🖨️","n":4259.0,"s":"Mercado Libre","u":"https://www.mercadolibre.com.mx/tienda/epson"},{"g":"Impresoras","c":"venta","t":"Epson EcoTank L4360","d":"Multifuncional a color con WiFi y tanque de tinta.","e":"🖨️","n":5099.0,"s":"Mercado Libre","u":"https://www.mercadolibre.com.mx/tienda/epson"},{"g":"Redes y routers","c":"venta","t":"Router TP-Link Archer C50","d":"Router WiFi doble banda; también funciona como repetidor o punto de acceso.","e":"📶","n":419.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/tienda/tplink/"},{"g":"Redes y routers","c":"venta","t":"Router TP-Link Archer AX12","d":"WiFi 6 AX1500 doble banda, 1 WAN + 3 LAN Gigabit.","e":"📶","n":659.0,"s":"Mercado Libre","u":"https://listado.mercadolibre.com.mx/tienda/tplink/"},{"g":"Laptops","c":"venta","t":"HP 255R G10 15.6\" HD (Ryzen 5 7520U)","d":"Ryzen 5 7520U, 16 GB RAM, 512 GB SSD, Windows 11 Home en español.","e":"💻","n":10269.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/Laptops/Laptop-HP-255R-15-6-1366x768-HD-AMD-Ryzen-5-7520U-16GB-512GB-SSD-Windows-11-Home-Espanol.html"},{"g":"Laptops","c":"venta","t":"HP 255R G10 15.6\" Full HD (Ryzen 5 7535U)","d":"Pantalla Full HD, Ryzen 5 7535U, 16 GB RAM, 512 GB SSD, Windows 11 Home.","e":"💻","n":11489.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/Laptops/Laptop-HP-255R-G10-15-6-1920x1080-Full-HD-AMD-Ryzen-5-7535U-16GB-512GB-SSD-Windows-11-Home-Espanol.html"},{"g":"Laptops","c":"venta","t":"HP 15-fc0070la (Ryzen 5)","d":"Ryzen 5, 16 GB RAM y 512 GB SSD. Delgada y ligera para el día a día.","e":"💻","n":14991.0,"s":"Bodega Aurrera","u":"https://www.bodegaaurrera.com.mx/ip/Laptop-HP-15-fc0070la-AMD-Ryzen-5-16GB-RAM-512GB-SSD/00019812272039"},{"g":"Laptops","c":"venta","t":"HP 15-fc0043la (Ryzen 3)","d":"15.6\" FHD, Ryzen 3, 8 GB RAM, 512 GB SSD, Windows 11 Home.","e":"💻","n":8649.0,"s":"HP México","u":"https://www.hp.com/mx-es/shop/laptops/laptops-personales.html?cap=512-gb"},{"g":"Equipos de escritorio","c":"venta","t":"Lenovo IdeaCentre AIO 24IRH9","d":"All in One 23.8\", Intel Core i5-13420H, 16 GB RAM, 512 GB SSD, Windows 11 Home.","e":"🖥️","n":19819.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/All-in-One/Lenovo-IdeaCentre-AIO-24IRH9-All-in-One-23-8-Intel-Core-i5-13420H-16GB-512GB-SSD-Windows-11-Home-2.html"},{"g":"Equipos de escritorio","c":"venta","t":"Dell Pro 24 All-in-One (i5-1334U)","d":"23.8\", Intel Core i5-1334U, 16 GB RAM, 512 GB SSD, Windows 11 Home.","e":"🖥️","n":21169.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/All-in-One/Dell-Pro-24-All-in-One-23-8-Intel-Core-i5-1334U-16GB-512GB-SSD-Windows-11-Home.html"},{"g":"Equipos de escritorio","c":"venta","t":"Dell Pro 24 All-in-One (i5-14500T)","d":"24\", Intel Core i5-14500T, 16 GB RAM, 512 GB SSD, Windows 11 Pro.","e":"🖥️","n":21789.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/All-in-One/Dell-Pro-24-All-in-One-24-Intel-Core-i5-14500T-16GB-512GB-SSD-Windows-11-Pro.html"},{"g":"Equipos de escritorio","c":"venta","t":"Dell QC24250 All-in-One","d":"24\", Intel Core Ultra 5 235, 16 GB RAM, 512 GB SSD, Windows 11 Pro.","e":"🖥️","n":23859.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/All-in-One/Dell-QC24250-All-in-One-24-Intel-Core-Ultra-5-235-16GB-512GB-SSD-Windows-11-Pro.html"},{"g":"Teclados y mouse","c":"venta","t":"Logitech M170 mouse inalámbrico","d":"Compacto y ambidiestro, receptor USB, alcance de hasta 10 m.","e":"🖱️","n":199.0,"s":"Logitech México","u":"https://www.logitech.com/es-mx/shop/p/m170-wireless-mouse.910-005334?crid=7"},{"g":"Memoria y almacenamiento","c":"venta","t":"RAM Kingston FURY Impact DDR4 16 GB","d":"SO-DIMM para laptop, 3200 MHz, CL20.","e":"🧠","n":2519.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computo-Hardware/Memorias-RAM-y-Flash/Memorias-RAM-para-Laptop/Memoria-RAM-para-Laptop-Kingston-FURY-Impact-DDR4-3200MHz-16GB-Non-ECC-CL20-260-pin-SO-DIMM-XMP.html"},{"g":"Memoria y almacenamiento","c":"venta","t":"RAM Kingston FURY Impact DDR5 16 GB","d":"SO-DIMM para laptop, 5600 MHz, CL40.","e":"🧠","n":3969.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Opiniones-sobre-Memoria-RAM-para-Laptop-Kingston-FURY-Impact-DDR5-DDR5-5600MHz-16GB-Non-ECC-CL40-262-pin-SO-DIMM-XMP/"},{"g":"Memoria y almacenamiento","c":"venta","t":"Kit RAM Kingston FURY Impact DDR4 32 GB","d":"Kit 2 x 16 GB SO-DIMM, 3200 MHz, CL20.","e":"🧠","n":8619.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computo-Hardware/Memorias-RAM-y-Flash/Memorias-RAM-para-Laptop/Kit-Memoria-RAM-Kingston-FURY-Impact-DDR4-3200MHz-32GB-2-x-16GB-CL20-SO-DIMM-XMP.html"},{"g":"Memoria y almacenamiento","c":"venta","t":"USB Kingston DataTraveler Exodia M 64 GB","d":"Memoria USB-A de 64 GB, práctica y económica.","e":"💾","n":110.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computo-Hardware/Memorias-RAM-y-Flash/Memorias-USB/Memoria-USB-Kingston-DataTraveler-Exodia-M-64GB-USB-A-Negro-Azul.html"},{"g":"Memoria y almacenamiento","c":"venta","t":"USB Kingston DataTraveler Exodia S 64 GB","d":"USB-A 3.2 Gen 1 de 64 GB.","e":"💾","n":118.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computo-Hardware/Memorias-RAM-y-Flash/Memorias-USB/Memoria-USB-Kingston-DataTraveler-Exodia-S-64GB-USB-A-3-2-Gen-1-Negro-Azul.html"},{"g":"Mochilas y fundas","c":"venta","t":"Mochila HP Prelude 15.6\"","d":"Mochila de uso diario para laptops de hasta 15.6\".","e":"🎒","n":269.0,"s":"HP México","u":"https://www.hp.com/mx-es/shop/mochila-hp-prelude-para-laptop-de-15-6-1e7d6ut.html"},{"g":"Mochilas y fundas","c":"venta","t":"Targus Transpire Compact 15.6\"","d":"Mochila compacta y ergonómica, color azul.","e":"🎒","n":729.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/Accesorios-para-Portatiles/Mochilas-para-Laptops/Targus-Mochila-Transpire-Compact-para-Laptop-15-6-Azul-2.html"},{"g":"Mochilas y fundas","c":"venta","t":"Targus Hero Cypress 15.6\"","d":"Mochila para laptops de hasta 15.6\", color gris.","e":"🎒","n":1069.0,"s":"Cyberpuerta","u":"https://www.cyberpuerta.mx/Computadoras/Accesorios-para-Portatiles/Mochilas-para-Laptops/Targus-Mochila-Hero-Cypress-para-Laptop-15-6-Gris.html"},{"g":"Mantenimiento","c":"mantenimiento","t":"Limpieza y mantenimiento","d":"Limpieza interna y cambio de pasta térmica.","e":"🧹","n":350,"desde":1},{"g":"Mantenimiento","c":"mantenimiento","t":"Formateo e instalación","d":"Sistema operativo, programas y antivirus.","e":"🛡️","n":300,"desde":1},{"g":"Mantenimiento","c":"mantenimiento","t":"Reparación y upgrade","d":"Cambio de piezas y mejoras de rendimiento.","e":"⚙️","n":250,"desde":1}];
+var order=["Laptops", "Equipos de escritorio", "Monitores", "Teclados y mouse", "Memoria y almacenamiento", "Impresoras", "Redes y routers", "Mochilas y fundas", "Reparación", "Mantenimiento"];
+var names={venta:'Venta',reparacion:'Reparación',mantenimiento:'Mantenimiento'};
+var WA='525627240688',MAIL='empresa0wayne07@gmail.com';
+function $(id){return document.getElementById(id)}
+items.forEach(function(p,i){p.id=i});
+function mx(n){return '$'+n.toLocaleString('es-MX',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' MXN'}
+function gid(g){return 'g-'+g.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function card(p){
+  var price=p.n!=null?'<div class="price">'+(p.desde?'Desde ':'')+'$'+p.n.toLocaleString('es-MX',{minimumFractionDigits:p.n%1?2:0})+'<small>MXN</small></div>':'<div class="price none">Precio por confirmar</div>';
+  var src=p.u?'<div class="src">Precio de referencia: <a href="'+p.u+'" target="_blank" rel="noopener">'+esc(p.s)+'</a></div>':'';
+  return '<div class="item prod" data-c="'+p.c+'"><div class="e">'+p.e+'</div><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p>'+price+src+'<button type="button" class="btn add" data-add="'+p.id+'">Añadir al carrito</button></div>';
+}
+var cat=$('catalog');
+cat.innerHTML=order.map(function(g){
+  var L=items.filter(function(p){return p.g===g});
+  return '<section class="grp" id="'+gid(g)+'"><h3 class="gt">'+g+'<span>'+L.length+'</span></h3><div class="gline"></div><div class="grid">'+L.map(card).join('')+'</div></section>';
+}).join('');
+$('jump').innerHTML=order.map(function(g){return '<a href="#'+gid(g)+'">'+g+'</a>'}).join('');
+document.querySelectorAll('.pill').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.pill').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  cat.querySelectorAll('.prod').forEach(function(p){p.classList.toggle('hide',b.dataset.f!=='todo'&&p.dataset.c!==b.dataset.f)});
+  cat.querySelectorAll('.grp').forEach(function(g){g.classList.toggle('hide',!g.querySelector('.prod:not(.hide)'))});
+  document.querySelectorAll('#jump a').forEach(function(a){var g=document.querySelector(a.getAttribute('href'));a.style.display=g&&g.classList.contains('hide')?'none':''});
+}});
+
+/* ---- carrito ---- */
+var cart={};
+try{cart=JSON.parse(localStorage.getItem('wayne-cart')||'{}')||{}}catch(e){cart={}}
+Object.keys(cart).forEach(function(k){if(!items[k]||!(cart[k]>0))delete cart[k]});
+function save(){try{localStorage.setItem('wayne-cart',JSON.stringify(cart))}catch(e){}}
+var view='cart',lastOrder='';
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},1800)}
+function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
+function paint(){
+  var c=count(),bd=$('cartCount');bd.textContent=c;bd.hidden=!c;
+  var body=$('cartBody'),foot=$('cartFoot');
+  if(view==='done')return;
+  var ids=Object.keys(cart);
+  if(!ids.length){body.innerHTML='<div class="empty">Tu carrito está vacío.<br>Añade productos o servicios del catálogo.</div>';foot.innerHTML='<a class="btn" id="goCat" href="#catalogo" style="text-align:center;text-decoration:none">Ver catálogo</a>';$('goCat').onclick=closeCart;return}
+  var total=0,pend=0;
+  body.innerHTML=ids.map(function(k){var p=items[k],q=cart[k],lt=p.n!=null?p.n*q:null;if(lt!=null)total+=lt;else pend+=q;
+    return '<div class="cl"><div><b>'+esc(p.t)+'</b><div class="u">'+(p.n!=null?(p.desde?'Desde ':'')+mx(p.n)+' c/u':'Precio por confirmar')+'</div></div><div class="lt">'+(lt!=null?mx(lt):'—')+'</div><div class="qty"><button type="button" data-q="'+k+'" data-d="-1" aria-label="Quitar uno">−</button><span>'+q+'</span><button type="button" data-q="'+k+'" data-d="1" aria-label="Añadir uno">+</button></div><button type="button" class="rm" data-rm="'+k+'">Eliminar</button></div>'}).join('');
+  var hasDesde=ids.some(function(k){return items[k].desde});
+  var info=(pend?'<div class="hint">+ '+pend+' artículo(s) con precio por confirmar.</div>':'')+(hasDesde?'<div class="hint">Los servicios "desde" se confirman según el equipo.</div>':'');
+  if(view==='checkout'){
+    foot.innerHTML='<div class="tot"><span>Total</span><span>'+mx(total)+'</span></div>'+info+'<form id="co" novalidate><input name="n" placeholder="Tu nombre" autocomplete="name"><input name="t" type="tel" placeholder="Teléfono (10 dígitos)" autocomplete="tel"><button class="btn" type="submit">Confirmar pedido</button><button class="btn alt" type="button" id="back">Volver al carrito</button></form><div class="hint" id="coErr" role="alert"></div>';
+    $('back').onclick=function(){view='cart';paint()};
+    $('co').onsubmit=function(e){e.preventDefault();var f=e.target,n=f.elements.n.value.trim(),t=f.elements.t.value.replace(/\D/g,'');
+      if(n.length<2||t.length<10){$('coErr').textContent='Escribe tu nombre y un teléfono de 10 dígitos.';return}
+      var lines=ids.map(function(k){var p=items[k];return '• '+cart[k]+' x '+p.t+(p.n!=null?' — '+(p.desde?'desde ':'')+mx(p.n*cart[k]):' — precio por confirmar')});
+      lastOrder='Pedido Empresas Wayne\nCliente: '+n+'\nTeléfono: '+t+'\n\n'+lines.join('\n')+'\n\nTotal: '+mx(total)+(pend?' (+ '+pend+' por confirmar)':'');
+      cart={};save();view='done';done();paint()};
+  }else{
+    foot.innerHTML='<div class="tot"><span>Total</span><span>'+mx(total)+'</span></div>'+info+'<button class="btn" type="button" id="go">Finalizar pedido</button><button class="btn alt" type="button" id="clr">Vaciar carrito</button>';
+    $('go').onclick=function(){view='checkout';paint()};
+    $('clr').onclick=function(){cart={};save();paint()};
+  }
+}
+function done(){
+  var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(lastOrder);
+  var mail='mailto:'+MAIL+'?subject='+encodeURIComponent('Pedido Empresas Wayne')+'&body='+encodeURIComponent(lastOrder);
+  $('cartBody').innerHTML='<div class="done"><h3>¡Pedido listo!</h3><p class="hint">Envíanos el resumen para confirmar disponibilidad y pago.</p><textarea class="sum" id="sum" readonly>'+esc(lastOrder)+'</textarea></div>';
+  $('cartFoot').innerHTML='<a class="btn" style="text-align:center;text-decoration:none" href="'+wa+'" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn alt" style="text-align:center;text-decoration:none" href="'+mail+'">Enviar por correo</a><button class="btn alt" type="button" id="cp">Copiar pedido</button><button class="btn alt" type="button" id="fin">Cerrar</button>';
+  $('cp').onclick=function(){$('sum').select();try{navigator.clipboard.writeText(lastOrder)}catch(e){try{document.execCommand('copy')}catch(_){}}toast('Pedido copiado')};
+  $('fin').onclick=function(){view='cart';closeCart();paint()};
+}
+function openCart(){if(view==='done')view='cart';paint();$('cart').classList.add('open');$('cartBg').classList.add('open');$('cart').setAttribute('aria-hidden','false');$('cartX').focus()}
+function closeCart(){$('cart').classList.remove('open');$('cartBg').classList.remove('open');$('cart').setAttribute('aria-hidden','true');if(view==='done'){view='cart';paint()}}
+$('cartBtn').onclick=openCart;$('cartX').onclick=closeCart;$('cartBg').onclick=closeCart;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('cart').classList.contains('open'))closeCart()});
+$('cartBody').addEventListener('click',function(e){
+  var q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){var k=q.dataset.q;cart[k]=(cart[k]||0)+Number(q.dataset.d);if(cart[k]<=0)delete cart[k];save();paint()}
+  if(r){delete cart[r.dataset.rm];save();paint()}
+});
+cat.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add]');if(!a)return;
+  var k=a.dataset.add;cart[k]=(cart[k]||0)+1;if(view==='done')view='cart';save();paint();
+  toast('Añadido: '+items[k].t);var cb=$('cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
+});
+paint();
+})();
+</script>
+
+</body>
+</html>
